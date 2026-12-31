@@ -1,5 +1,607 @@
 [
   {
+    "id": "22143410/JC6AWZ9Y",
+    "type": "article-journal",
+    "abstract": "Patient-specific microphysiological models have become a valuable tool for broad applications, revolutionizing biomedical research. However, limitations persist, with functional vasculature being a significant challenge. With the discovery of ETV2's determinant role in specifying EC lineages during differentiation, researchers have adopted techniques involving ETV2 overexpression to produce h-iECs more efficiently and consistently. Here, we generated multiple h-iPSC lines with inducible ETV2 expression, and subsequently differentiated them into h-iECs, which were validated functionally and by key endothelial markers and RNA-seq analysis. These cells are capable of reproducibly self-organizing into stable microvascular networks (MVNs) in a microfluidic chip, forming lumenized and functional vessels that mimic the in vivo capillary bed in both morphology and function—a result not achieved using h-iECs differentiated with previous two-step methods using the same h-iPSC lines. Complex microphysiological models featuring perfusable vasculature were also successfully developed using ETV2-activated h-iECs, demonstrated with vascularized tumor and blood-brain barrier (BBB) models. Additionally, by pooling genetically engineered h-iPSCs with inducible ETV2, we employed an orthogonally induced differentiation approach to enhance vascularization of an organoid model. Our methodology opens avenues in precision medicine, leading to personalized microphysiological models with perfusable vasculature for various applications.",
+    "container-title": "Advanced Healthcare Materials",
+    "DOI": "10.1002/adhm.202504849",
+    "ISSN": "2192-2659",
+    "issue": "19",
+    "language": "en",
+    "license": "© 2026 The Author(s). Advanced Healthcare Materials published by Wiley-VCH GmbH",
+    "page": "e04849",
+    "source": "Wiley Online Library",
+    "title": "ETV2 Mediated Differentiation of Human Pluripotent Stem Cells Results in Functional Endothelial Cells for Engineering Advanced Vascularized Microphysiological Models",
+    "URL": "https://onlinelibrary.wiley.com/doi/abs/10.1002/adhm.202504849",
+    "volume": "15",
+    "author": [
+      {
+        "family": "Zhang",
+        "given": "Shun"
+      },
+      {
+        "family": "Wan",
+        "given": "Zhengpeng"
+      },
+      {
+        "family": "Wang",
+        "given": "Lei"
+      },
+      {
+        "family": "Wu",
+        "given": "Caihong"
+      },
+      {
+        "family": "Zhang",
+        "given": "Junkai"
+      },
+      {
+        "family": "Spitz",
+        "given": "Sarah"
+      },
+      {
+        "family": "Wang",
+        "given": "Xun"
+      },
+      {
+        "family": "Floryan",
+        "given": "Marie A."
+      },
+      {
+        "family": "Coughlin",
+        "given": "Mark F."
+      },
+      {
+        "family": "Pramotton",
+        "given": "Francesca M."
+      },
+      {
+        "family": "Xu",
+        "given": "Liling"
+      },
+      {
+        "family": "Weiss",
+        "given": "Ron"
+      },
+      {
+        "family": "Kamm",
+        "given": "Roger D."
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          31
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  },
+  {
+    "id": "22143410/6EIGV4ZJ",
+    "type": "article-journal",
+    "abstract": "Background & Aims\nDespite the potential of iPSC organoid models for cell-based therapies and personalized medicine, adoption for use remains limited due to manufacturing variability in cell types and morphology. “One-pot” organoid formation, in which iPSCs co-differentiate and self-organize into relevant cell types from pluripotency, can reduce sources of variability by limiting manual interventions from separate differentiation protocols prior to organoid assembly. However, this method produces organoids susceptible to sources of extrinsic/intrinsic cellular noise that could be quality controlled during separate protocols. To address these issues, we developed a computational agent-based model to predict and optimize early cell fate specification and spatial organization in liver organoids.\nMethodology\nWe seeded doxycylin (dox) inducible GATA6 expressing PGP1 hiPSC line at 15,000 cells in a 96 well U-bottom ULA plate, spinning down at 300 g for 4 minutes to form aggregates. Dox (0–1000 ng/mL) + mTESR+ was added daily to induce GATA6-driven differentiation. Day 5 organoids were imaged by immunofluorescence microscopy for spatial analysis of early endoderm (FOXA2+) and mesoderm (FOXF1+) cell types to inform our computational model. Our model was designed as a stochastic gene regulatory network with a Markov-like implementation for transcription unit activation integrated into an agent-based model with rules for differential adhesion, cell division, and morphogen diffusion. We trained the model via approximate Bayesian computation methods on experimental distributions of cell type expression.\nResults\nOur organoids produced 10–75% differentiated phenotypes and FOXA2+/FOXF1+ ratios, dependent on dox concentration (1000 ng/mL vs 100 ng/mL dox). Computational modeling identified synthetic GATA6 copy number integration as a primary driver of this behavior and copy number variation (CNV) as a source of extrinsic noise in cell fate specification. The optimized computational model predicted new patterning in liver organoids cultured with recombinant BMP4 and Wnt5a, informing changes to culture protocols.\nConclusion\nWe designed a computational platform that accurately predicts the variability of organoid outcomes through explicit modeling of intrinsic noisy transcription and extrinsic CNV that contribute to cell fate. Our model suggests engineered conditions that can yield more robust organoid manufacturing. Future work will identify downstream perturbations for further control of organoid maturation.",
+    "collection-title": "Abstracts of the 32nd ISCT Scientific Annual Meeting: May 6-9, 2026",
+    "container-title": "Cytotherapy",
+    "DOI": "10.1016/j.jcyt.2026.102762",
+    "ISSN": "1465-3249",
+    "issue": "5, Supplement",
+    "journalAbbreviation": "Cytotherapy",
+    "page": "102762",
+    "source": "ScienceDirect",
+    "title": "COMPUTATIONALLY GUIDED EARLY CELL FATE SPECIFICATION FOR LIVER ORGANOID DESIGN",
+    "URL": "https://www.sciencedirect.com/science/article/pii/S1465324926007231",
+    "volume": "28",
+    "author": [
+      {
+        "family": "Jin",
+        "given": "A. K."
+      },
+      {
+        "family": "Chen",
+        "given": "H."
+      },
+      {
+        "family": "Chung",
+        "given": "M."
+      },
+      {
+        "family": "Srinivasan",
+        "given": "R."
+      },
+      {
+        "family": "Khan",
+        "given": "S."
+      },
+      {
+        "family": "Weiss",
+        "given": "R."
+      },
+      {
+        "family": "Kemp",
+        "given": "M. L."
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          31
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "22143410/8QS8RNQ6",
+    "type": "article-journal",
+    "abstract": "Despite decades of therapeutic advances, cardiovascular diseases remain the leading cause of global mortality, underscoring the need for strategies that move beyond untargeted systemic pharmacotherapy. Synthetic biology introduces a programmable therapeutic paradigm in which engineered gene circuits can sense, compute, and respond to pathological signals with spatiotemporal precision. This review examines the current progress of synthetic gene circuits for cardiovascular therapy, organized across three domains of clinical relevance. The first domain comprises circuits engineered for direct cardiac applications, from inducible switches to classifier systems. This discussion is further expanded by exploring circuits that indirectly target cardiovascular disease; these circuits address upstream risk factors such as cholesterol dysregulation and chronic inflammation. Looking ahead, the focus shifts to orthogonal architectures pioneered in other therapeutic contexts that hold promise for future cardiac applications. This review further discusses the emerging role of computational tools, including gene regulatory network inference and foundation models, in accelerating target discovery. Finally, a modified Design-Build-Test-Learn framework is proposed to overcome translational bottlenecks, thus paving the way for next-generation cardiac therapeutics.",
+    "container-title": "Biomolecules",
+    "DOI": "10.3390/biom16050754",
+    "ISSN": "2218-273X",
+    "issue": "5",
+    "language": "en",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "page": "754",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "source": "www.mdpi.com",
+    "title": "Current Progress and Future Outlook for Synthetic Gene Circuits in Cardiovascular Therapy",
+    "URL": "https://www.mdpi.com/2218-273X/16/5/754",
+    "volume": "16",
+    "author": [
+      {
+        "family": "Khalilitousi",
+        "given": "Mohammadali"
+      },
+      {
+        "family": "Dhingra",
+        "given": "Arshaan"
+      },
+      {
+        "family": "Rohani",
+        "given": "Leili"
+      },
+      {
+        "family": "Weiss",
+        "given": "Ron"
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          31
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    }
+  },
+  {
+    "id": "22143410/ETXZ9FML",
+    "type": "article-journal",
+    "abstract": "Precise, reversible control of gene expression from self‑amplifying RNA (saRNA) remains difficult, limiting the therapeutic flexibility of this otherwise potent platform. Although alphavirus‑derived saRNAs encode non‑structural proteins that drive RNA replication and offer an intrinsic regulatory point, no existing approach has enabled direct, drug‑dependent control of this machinery for high‑fidelity modulation of expression. Here we engineer saRNA constructs whose replication is activated by the approved small‑molecule drug trimethoprim, using drug‑responsive degradation domains fused to individual non‑structural proteins to regulate self‑amplification. As each replication protein contributes differently to RNA copying, we systematically screened fusion configurations and identified an optimal design combining modified replication proteins with a regulated payload. This construct achieved more than a 104‑fold difference between on and off states with negligible background expression. In mice, oral trimethoprim enabled tunable, reversible and temporally programmed expression patterns. When encoding a human immunodeficiency virus antigen, an escalating trimethoprim regimen enhanced germinal centre responses, a key determinant of antibody affinity maturation. This drug‑regulated saRNA platform provides a controllable and clinically compatible strategy for vaccines, immunotherapies and gene therapies.",
+    "container-title": "Nature Biomedical Engineering",
+    "DOI": "10.1038/s41551-026-01723-6",
+    "ISSN": "2157-846X",
+    "journalAbbreviation": "Nat. Biomed. Eng",
+    "language": "en",
+    "license": "2026 The Author(s)",
+    "page": "1-17",
+    "publisher": "Nature Publishing Group",
+    "source": "www.nature.com",
+    "title": "Engineering drug-responsive replication machinery for precise control of self-amplifying RNA",
+    "URL": "https://www.nature.com/articles/s41551-026-01723-6",
+    "author": [
+      {
+        "family": "Yousefpour",
+        "given": "Parisa"
+      },
+      {
+        "family": "Gregory",
+        "given": "Justin R."
+      },
+      {
+        "family": "Si",
+        "given": "Kristen"
+      },
+      {
+        "family": "Lonzaric",
+        "given": "Jan"
+      },
+      {
+        "family": "Li",
+        "given": "Yingzhong"
+      },
+      {
+        "family": "Wang",
+        "given": "Junmin"
+      },
+      {
+        "family": "Qureshi",
+        "given": "Kashif"
+      },
+      {
+        "family": "Ledbetter",
+        "given": "Amir"
+      },
+      {
+        "family": "Melo",
+        "given": "Mariane B."
+      },
+      {
+        "family": "Hostetler",
+        "given": "Alexander"
+      },
+      {
+        "family": "Lemnios",
+        "given": "Ashley A."
+      },
+      {
+        "family": "Dye",
+        "given": "Jonathan"
+      },
+      {
+        "family": "Rodriguez",
+        "given": "Linette"
+      },
+      {
+        "family": "Remba",
+        "given": "Tanaka K."
+      },
+      {
+        "family": "Yeung",
+        "given": "Rachel"
+      },
+      {
+        "family": "Güereca",
+        "given": "Melissa"
+      },
+      {
+        "family": "Zhang",
+        "given": "Yuebao"
+      },
+      {
+        "family": "Wu",
+        "given": "Shengwei"
+      },
+      {
+        "family": "Dong",
+        "given": "Yizhou"
+      },
+      {
+        "family": "Weiss",
+        "given": "Ron"
+      },
+      {
+        "family": "Irvine",
+        "given": "Darrell J."
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          31
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          6,
+          23
+        ]
+      ]
+    }
+  },
+  {
+    "id": "22143410/24ND49AA",
+    "type": "document",
+    "title": "Comment: 6 pages, 2 figures, 1 table. Accepted to the 65th IEEE Conference on D"
+  },
+  {
+    "id": "22143410/UCK6HDFH",
+    "type": "article",
+    "abstract": "Synthetic biology enables the design of genetic circuits that act as feedback controllers. These controllers are typically designed using computational models, but mismatch between model and real dynamics can lead to controllers that fail in practice. While methods to address this issue exist, synthetic biology introduces additional structural constraints. Genetic circuits are often highly constrained by experimental limitations, reducing controller design to selection among a limited set of implementable circuits rather than an optimization over a continuous space. As a result, multiple system hypotheses may lead to the same optimal controller within the implementable set. Reducing model uncertainty may therefore be irrelevant when the models lead to the same optimal controller. In this paper, we exploit this structure to develop an algorithm for controller selection in synthetic biology, formulating the problem as a decision-oriented experimental design problem over a finite controller set. We represent plant uncertainty using a set of hypotheses and select experiments to minimize the posterior controller selection risk, rather than global model uncertainty. Across three mechanistic case studies, our method reaches the stopping criterion in fewer experimental rounds than model uncertainty and random experiment selection policies, while maintaining a comparable success rate.",
+    "DOI": "10.48550/arXiv.2609.22773",
+    "note": "arXiv:2609.22773 [eess.SY]",
+    "number": "arXiv:2609.22773",
+    "publisher": "arXiv",
+    "source": "arXiv.org",
+    "title": "Experimental Design for Controller Selection in Synthetic Biology",
+    "URL": "http://arxiv.org/abs/2609.22773",
+    "author": [
+      {
+        "family": "Palanques-Tost",
+        "given": "Eric"
+      },
+      {
+        "family": "Weiss",
+        "given": "Ron"
+      },
+      {
+        "family": "Belta",
+        "given": "Calin"
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          31
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          19
+        ]
+      ]
+    }
+  },
+  {
+    "id": "22143410/SXCDPN2B",
+    "type": "article-journal",
+    "abstract": "Though comprising only 2%–3% of body weight, the liver performs more than 500 distinct biochemical tasks, despite a parenchyma built almost entirely of hepatocytes—a single cell type that alone metabolizes carbohydrates, lipids, and proteins, synthesizes plasma proteins, produces bile, and detoxifies xenobiotics. How one cell type achieves this breadth turns out to depend on three-dimensional architecture and the zonal gradients it creates. Anatomists have offered many frameworks for this organization: the classical hexagonal lobule, the portal lobule, the metabolic acinus, and the modular polyhedral architecture recovered by serial reconstruction of human tissue. Position within the lobule dictates function: roughly half the hepatocyte transcriptome is zonated along the portal-to-central axis, organized by a Wnt gradient from central-vein endothelium, and the zonation is so strong that drug toxicities, steatosis, and fibrosis each strike preferentially in different zones. This review surveys the methods used to study liver architecture across scales—vascular corrosion casting, serial sectioning, micro-computed tomography, tissue clearing, light-sheet microscopy, and single-cell and spatial transcriptomics—and their findings, together with the computational models that attempt to integrate these scales and predict tissue-level behavior. A remarkable feature of the liver is its capacity to regenerate: lost mass and much of its architecture can be restored. Regeneration in the adult liver recapitulates much of development, raising the prospect that bioengineered and synthetic-biology approaches may eventually rescue failing human tissue. The tools to pursue this are increasingly available, though substantial gaps remain before such approaches reach the clinic.",
+    "container-title": "American Journal of Physiology-Gastrointestinal and Liver Physiology",
+    "DOI": "10.1152/ajpgi.00133.2026",
+    "ISSN": "0193-1857",
+    "issue": "4",
+    "page": "G414-G447",
+    "publisher": "American Physiological Society",
+    "shortTitle": "Three-dimensional architecture of the liver",
+    "source": "journals.physiology.org (Atypon)",
+    "title": "Three-dimensional architecture of the liver: structural organization, methodological advances, and functional implications",
+    "title-short": "Three-dimensional architecture of the liver",
+    "URL": "https://journals.physiology.org/doi/full/10.1152/ajpgi.00133.2026",
+    "volume": "331",
+    "author": [
+      {
+        "family": "Siegelmann",
+        "given": "Roy"
+      },
+      {
+        "family": "Litowczenko",
+        "given": "Jagoda"
+      },
+      {
+        "family": "Gomé",
+        "given": "Gilad"
+      },
+      {
+        "family": "Durak",
+        "given": "Tolga"
+      },
+      {
+        "family": "Weiss",
+        "given": "Ron"
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          31
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10
+        ]
+      ]
+    }
+  },
+  {
+    "id": "22143410/27FUYQ74",
+    "type": "paper-conference",
+    "abstract": "Biomolecular Neural Networks (BNNs), artificial neural networks with biologically synthesizable architectures, achieve universal function approximation capabilities beyond simple biological circuits. However, training BNNs remains challenging due to the lack of target data. To address this, we propose leveraging Signal Temporal Logic (STL) specifications to define training objectives for BNNs. We build on the quantitative semantics of STL, enabling gradient-based optimization of the BNN weights, and introduce a learning algorithm that enables BNNs to perform regression and control tasks in biological systems. Specifically, we investigate two regression problems in which we train BNNs to act as reporters of dysregulated states, and a feedback control problem in which we train the BNN in closed-loop with a chronic disease model, learning to reduce inflammation while avoiding adverse responses to external infections. Our numerical experiments demonstrate that STL-based learning can solve the investigated regression and control tasks efficiently.",
+    "container-title": "2025 IEEE 64th Conference on Decision and Control (CDC)",
+    "DOI": "10.1109/CDC57313.2025.11312596",
+    "event-title": "2025 IEEE 64th Conference on Decision and Control (CDC)",
+    "ISSN": "2576-2370",
+    "note": "ISSN: 2576-2370",
+    "page": "3276-3281",
+    "source": "IEEE Xplore",
+    "title": "STL-based Optimization of Biomolecular Neural Networks for Regression and Control",
+    "URL": "https://ieeexplore.ieee.org/abstract/document/11312596",
+    "author": [
+      {
+        "family": "Palanques-Tost",
+        "given": "Eric"
+      },
+      {
+        "family": "Krasowski",
+        "given": "Hanna"
+      },
+      {
+        "family": "Arcak",
+        "given": "Murat"
+      },
+      {
+        "family": "Weiss",
+        "given": "Ron"
+      },
+      {
+        "family": "Belta",
+        "given": "Calin"
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          31
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2025,
+          12
+        ]
+      ]
+    }
+  },
+  {
+    "id": "22143410/HPN5JV7P",
+    "type": "document",
+    "title": "Comment: 6 pages, 2 figures, 1 table. Accepted to the 65th IEEE Conference on D"
+  },
+  {
+    "id": "22143410/LZKPYMM9",
+    "type": "article",
+    "abstract": "Synthetic biology enables the design of genetic circuits that act as feedback controllers. These controllers are typically designed using computational models, but mismatch between model and real dynamics can lead to controllers that fail in practice. While methods to address this issue exist, synthetic biology introduces additional structural constraints. Genetic circuits are often highly constrained by experimental limitations, reducing controller design to selection among a limited set of implementable circuits rather than an optimization over a continuous space. As a result, multiple system hypotheses may lead to the same optimal controller within the implementable set. Reducing model uncertainty may therefore be irrelevant when the models lead to the same optimal controller. In this paper, we exploit this structure to develop an algorithm for controller selection in synthetic biology, formulating the problem as a decision-oriented experimental design problem over a finite controller set. We represent plant uncertainty using a set of hypotheses and select experiments to minimize the posterior controller selection risk, rather than global model uncertainty. Across three mechanistic case studies, our method reaches the stopping criterion in fewer experimental rounds than model uncertainty and random experiment selection policies, while maintaining a comparable success rate.",
+    "DOI": "10.48550/arXiv.2609.22773",
+    "note": "arXiv:2609.22773 [eess.SY]",
+    "number": "arXiv:2609.22773",
+    "publisher": "arXiv",
+    "source": "arXiv.org",
+    "title": "Experimental Design for Controller Selection in Synthetic Biology",
+    "URL": "http://arxiv.org/abs/2609.22773",
+    "author": [
+      {
+        "family": "Palanques-Tost",
+        "given": "Eric"
+      },
+      {
+        "family": "Weiss",
+        "given": "Ron"
+      },
+      {
+        "family": "Belta",
+        "given": "Calin"
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          31
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          19
+        ]
+      ]
+    }
+  },
+  {
+    "id": "22143410/UMPGK79Z",
+    "type": "article",
+    "abstract": "Cells make decisions through densely interconnected regulatory networks that compute graded, analog responses[1, 2]. Synthetic biology has made cells programmable, but the field’s dominant abstractions poorly match the analog nature of cells. Designing analog circuits that work in cells is challenging: predicting how components combine remains difficult, and the vast combinatorial space of parts, weights and topologies exceeds what experiments can explore. Here we establish generative programming of mammalian cells through a neuromorphic framework that compiles desired behavior into DNA. Composable regulatory devices built from RNA-targeting endoribonucleases (ERNs) supply signed weights and nonlinear activation, enabling multi-layer circuits with diverse multi-input analog responses. To predict and design such circuits, we develop biomorphic neural networks (BMNs): a compositional architecture that mirrors biological interactions, in which each basic process (transcription, translation, cleavage) is captured by a reusable neural block learned from the behavior of whole circuits that contain it. Recomposed into architectures absent from training, these models predict responses with errors often comparable to variability between experimental repeats. Inverting this process, our software package, the biocompiler, jointly optimizes topology, parts, and weights to realize specified target behaviors. Challenged with three target behaviors, the biocompiler proposed three previously unseen architectures; we built all three, and each reproduced its target behavior in mammalian cells in a single design pass without manual tuning. Generative neuromorphic programming thus offers a systematic route to engineering the analog computation native to living cells.",
+    "DOI": "10.64898/2026.09.18.752793",
+    "language": "en",
+    "license": "© 2026, Posted by openRxiv. This pre-print is available under a Creative Commons License (Attribution 4.0 International), CC BY 4.0, as described at http://creativecommons.org/licenses/by/4.0/",
+    "note": "ISSN: 2692-8205\nPages: 2026.09.18.752793\nSection: New Results",
+    "publisher": "bioRxiv",
+    "source": "bioRxiv",
+    "title": "Generative Neuromorphic Programming of Mammalian Cells",
+    "URL": "https://www.biorxiv.org/content/10.64898/2026.09.18.752793v3",
+    "author": [
+      {
+        "family": "Disset",
+        "given": "Jean"
+      },
+      {
+        "family": "Mark",
+        "given": "Charles Van De"
+      },
+      {
+        "family": "Wachter",
+        "given": "Georg K. A."
+      },
+      {
+        "family": "Kuo",
+        "given": "Shuo-Hsiu"
+      },
+      {
+        "family": "Moorman",
+        "given": "Andrew"
+      },
+      {
+        "family": "Xu",
+        "given": "Wenlong"
+      },
+      {
+        "family": "Tost",
+        "given": "Eric Palanques"
+      },
+      {
+        "family": "Monroy",
+        "given": "Andres Buritica"
+      },
+      {
+        "family": "Belta",
+        "given": "Calin"
+      },
+      {
+        "family": "Weiss",
+        "given": "Ron"
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          31
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          24
+        ]
+      ]
+    }
+  },
+  {
     "id": "22143410/76SZNEB5",
     "type": "article-journal",
     "abstract": "The proposed research will use genetically engineered stem cells capable of autoregulating their differentiation into insulin-producing beta cells by incorporating artificial cell-cell communication and carefully regulated multistep differentiation. The overall goal is to model an artificial tissue homeostasis system which contains regulatory elements that will allow cells to detect stem cell and beta cell populations and differentiate appropriately depending on cell population thresholds. Steps toward this goal will be carried out by controlling the differentiation of mES into pancreatic beta cells in vitro. The proposal integrates the multidisciplinary areas of synthetic, computational, and developmental biology; biological and tissue engineering; and modeling/computational and stem cell biology. Signaling elements are used in the first step of differentiation (ES cells into endoderm) where the native alpha-fetoprotein (AFP) is used to regulate expression of red fluorescent protein and allows for the visualization of mES transition into endoderm by cells) is?nfluorescence microscopy. The second step of differentiation (into beta visualized by GFP expression (from the Mouse Insulin Promoter (MIP)), which is caused by natural insulin production. These experimental observations will direct the forward-engineering of the synthetic autoregulating system. Project Outcomes: The goal of this research is to demonstrate a paradigm shift in tissue engineering and diabetes treatment: Genetically engineered stem cells do autoregulate their differentiation into insulin- producing β cells based on artificial cell-cell communication and programmed multistep differentiation. Additionally, we explore the computational design and modeling of an artificial tissue homeostasis system where transplanted engineered cells are programmed to regenerate and sustain the β cell population in a diabetic patient. We made good experimental progress towards optimizing an artificial cell-cell communication based on a small diffusible molecule in mammalian cells, a critical step for engineering autoregulated growth. Additionally, we laid the theoretical (design and modeling) foundation for a complete autoregulatory system. In parallel, we are engineering and characterizing the modules eeded for the complete homeostatic system (genetic toggle switch, relaxation oscillator, quorum sensing...). Engineering mouse embryonic stem cells with multiple variants of our genetic differentiation programs were brought to differentiate over endoderm-like stages to cells positive for insulin secretion by-products. By investigating these differentiated cells (e.g. glucose-dependent secretion, pancreatic beta cells markers) we are currently deciding on the best genetic program to generate such cells. Initially using lentiviruses to deliver the transgenes, we improved the fidelity andprecision of the chromosomal integrations drastically by developing a novel system to assemble and integrate site-specifically large gene circuits into mammalian cells. Such a system allows for a safe and controlled insertion of therapeutic genetic circuits into patient stem cells, with the potential of being able to generate large quantities of well-defined specialized cells needed for therapies. We could demonstrate that a single site-specifically integrated gene circuit is able to induce the differentiation of embryonic stem (ES) cells to endoderm. We plan to disseminate this new DNA assembly and integration as we believe that it will be of high value to researchers working in mammalian synthesis biology in particular, or anyone performing mammalian (therapeutic) genetic engineering in general. Last Modified: 01/05/2012 Submitted by: Ron Weiss",

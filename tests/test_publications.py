@@ -1,0 +1,75 @@
+"""Build a tiny Hugo site with the real templates and synthetic references."""
+
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def item(title, doi="", kind="article-journal", author="Smith", **extra):
+    return {"type": kind, "title": title, "DOI": doi, "author": [{"family": author}],
+            "issued": {"date-parts": [[2025]]}, **extra}
+
+
+class PublicationTests(unittest.TestCase):
+    def render(self, records):
+        with tempfile.TemporaryDirectory() as folder:
+            site = Path(folder)
+            for path in ("layouts/partials/publication-items.html",
+                         "layouts/partials/pubs-zotero.html", "layouts/publications/list.html",
+                         "content/publications/_index.md"):
+                (site / path).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / path, site / path)
+            (site / "data").mkdir()
+            (site / "data/publications.zotero.json").write_text(json.dumps(records))
+            (site / "data/preprint_versions.yaml").write_text('"10.1234/pre": "10.1234/final"\n')
+            (site / "hugo.toml").write_text('baseURL = "https://example.org/"')
+            (site / "layouts/_default").mkdir()
+            (site / "layouts/_default/baseof.html").write_text('{{ block "main" . }}{{ end }}')
+            (site / "layouts/index.html").write_text('{{ partial "pubs-zotero.html" . }}')
+            subprocess.run(["hugo", "--quiet"], cwd=site, check=True)
+            return [(site / name).read_text() for name in
+                    ("public/index.html", "public/publications/index.html")]
+
+    def test_eligibility_and_doi_normalization(self):
+        records = [
+            item("A study", "10.1234/Ex"),
+            item("A study", " https://dx.doi.org/10.1234/ex "),
+            item("A study", "doi: 10.1234/EX"),
+            item("A study", URL="https://doi.org/10.1234/ex"),
+            item("Proceedings", kind="paper-conference"),
+            item("Without DOI", issued={}),
+            item("Grant record", **{"container-title": "NSF Award"}),
+            item("Not a paper", kind="patent"),
+        ]
+        for page in self.render(records):
+            self.assertEqual(page.count('class="pub-title"'), 3)
+            self.assertEqual(page.count("A study"), 1)
+            self.assertIn("Conference paper", page)
+            self.assertIn("Without DOI", page)
+            self.assertIn("No year", page)
+            self.assertNotIn("Grant record", page)
+            self.assertNotIn("Not a paper", page)
+
+    def test_keep_both_versions_and_link_only_clear_matches(self):
+        records = [
+            item("Early title", "10.1234/pre", "preprint"),
+            item("Revised title", "10.1234/final"),
+            item("Same title!", "10.48550/arXiv.1234.56789", "article"),
+            item("Same title", kind="paper-conference", URL="https://example.org/paper"),
+            item("Same title", "10.1234/unrelated", "preprint", author="Jones"),
+            item("Ambiguous", kind="preprint"),
+            item("Ambiguous", "10.1234/a"),
+            item("Ambiguous", "10.1234/b"),
+        ]
+        for order in (records, records[::-1]):
+            for page in self.render(order):
+                self.assertEqual(page.count('class="pub-title"'), len(records))
+                self.assertEqual(page.count("Preprint"), 4)
+                self.assertEqual(page.count("Published version"), 2)
+                self.assertEqual(page.count('href="https://doi.org/10.1234/final"'), 2)
+                self.assertEqual(page.count('href="https://example.org/paper"'), 2)

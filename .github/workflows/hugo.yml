@@ -4,6 +4,11 @@ on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
+  # A push made with the sync job's GITHUB_TOKEN does not fire a push workflow.
+  workflow_run:
+    workflows: ["Sync Publications from Zotero"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -12,10 +17,17 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  # An empty/failed sync should never interrupt a deployment.
+  cancel-in-progress: ${{ github.event_name != 'workflow_run' }}
 
 jobs:
   build:
+    # workflow_run uses the new main SHA. The sync's head_sha is its starting
+    # revision. A successful sync with no new commit needs no deployment.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_sha != github.sha)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

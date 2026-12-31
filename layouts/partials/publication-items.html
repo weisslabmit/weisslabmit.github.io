@@ -1,0 +1,90 @@
+{{/* Keep the Zotero snapshot intact. Compute both views from the same records. */}}
+{{- $items := readFile "data/publications.zotero.json" | transform.Unmarshal -}}
+{{- $types := slice "article-journal" "journal-article" "article" "preprint" "paper-conference" -}}
+{{- $candidates := slice -}}
+{{- $published := newScratch -}}
+{{- $ambiguous := newScratch -}}
+{{- $doiPrefix := "(?i)^(doi:\\s*|https?://(dx\\.)?doi\\.org/)" -}}
+{{- $servers := "(?i)\\b(arxiv|biorxiv|medrxiv|chemrxiv|research ?square|ssrn|osf preprints)\\b" -}}
+{{- $preprintDOI := "^10\\.(48550/arxiv\\.|2139/ssrn\\.|(1101|64898)/[0-9]|21203/rs\\.|26434/chemrxiv)" -}}
+
+{{- range $items -}}
+  {{- $type := lower (.type | default "") -}}
+  {{- $venue := strings.TrimSpace (index . "container-title" | default "") -}}
+  {{- if not (in $types $type) }}{{ continue }}{{ end -}}
+  {{- if in (slice "nsf award" "nsf awards" "national science foundation award") (lower $venue) }}{{ continue }}{{ end -}}
+
+  {{- $url := strings.TrimSpace (.URL | default "") -}}
+  {{- $doi := strings.TrimSpace (.DOI | default "") -}}
+  {{- if and (not $doi) (findRE $doiPrefix $url) }}{{ $doi = $url }}{{ end -}}
+  {{- $doi = replaceRE $doiPrefix "" $doi -}}
+  {{- if not (findRE "^10\\.[0-9]{4,9}/\\S+$" $doi) }}{{ $doi = "" }}{{ end -}}
+  {{- $key := lower $doi -}}
+  {{- if $doi }}{{ $url = printf "https://doi.org/%s" $doi }}{{ end -}}
+
+  {{- $conference := eq $type "paper-conference" -}}
+  {{- $source := delimit (slice $venue (.publisher | default "") (.URL | default "") (.genre | default "")) " " -}}
+  {{- $pre := and (not $conference) (or (eq $type "preprint") (gt (len (findRE $preprintDOI $key)) 0) (gt (len (findRE $servers $source)) 0)) -}}
+  {{- $first := "" -}}
+  {{- with .author -}}
+    {{- $lead := index . 0 -}}
+    {{- $first = $lead.family | default $lead.literal | default "" | lower -}}
+  {{- end -}}
+  {{- $title := replaceRE "[^\\p{L}\\p{N}]+" "" (lower (plainify (.title | default ""))) -}}
+  {{- $match := "" -}}
+  {{- if and $title $first }}{{ $match = printf "title:%s/%s" $first $title }}{{ end -}}
+  {{- if and (not $pre) $url -}}
+    {{- if $key }}{{ $published.Set $key $url }}{{ end -}}
+    {{- if $match -}}
+      {{- with $published.Get $match -}}
+        {{- if ne (lower .) (lower $url) }}{{ $ambiguous.Set $match true }}{{ end -}}
+      {{- end -}}
+      {{- $published.Set $match $url -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $year := 0 -}}{{- $month := 0 -}}{{- $day := 0 -}}
+  {{- with .issued -}}
+    {{- with index . "date-parts" -}}
+      {{- with index . 0 -}}
+        {{- $year = int (index . 0) -}}
+        {{- if gt (len .) 1 }}{{ $month = int (index . 1) }}{{ end -}}
+        {{- if gt (len .) 2 }}{{ $day = int (index . 2) }}{{ end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- with findRE "[0-9]{4}" (.raw | default "") 1 }}{{ $year = int (index . 0) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $date := printf "%04d-%02d-%02d" $year $month $day -}}
+  {{- $label := $venue -}}
+  {{- if $pre }}{{ $label = "Preprint" }}{{ end -}}
+  {{- if $conference -}}
+    {{- $label = "Conference paper" -}}
+    {{- with $venue | default (index . "event-title") | default .event }}{{ $label = printf "%s · %s" $label . }}{{ end -}}
+  {{- end -}}
+  {{- $candidates = $candidates | append (dict "item" . "key" $key "match" $match "pre" $pre "date" $date "year" $year "url" $url "label" $label) -}}
+{{- end -}}
+
+{{/* Both versions stay visible. Only equal, nonempty DOIs are duplicates.
+     Link a preprint to a reviewed DOI or an unambiguous title + lead author. */}}
+{{- $seen := newScratch -}}
+{{- $rows := slice -}}
+{{- range sort $candidates "date" "desc" -}}
+  {{- if .key -}}
+    {{- if $seen.Get .key }}{{ continue }}{{ end -}}
+    {{- $seen.Set .key true -}}
+  {{- end -}}
+  {{- $finalURL := "" -}}
+  {{- if .pre -}}
+    {{- with index site.Data.preprint_versions .key -}}
+      {{- $finalURL = $published.Get . | default "" -}}
+    {{- else -}}
+      {{- if and .match (not ($ambiguous.Get .match)) -}}
+        {{- $finalURL = $published.Get .match | default "" -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq (lower $finalURL) (lower .url) }}{{ $finalURL = "" }}{{ end -}}
+  {{- end -}}
+  {{- $rows = $rows | append (merge . (dict "finalURL" $finalURL)) -}}
+{{- end -}}
+{{- return $rows -}}

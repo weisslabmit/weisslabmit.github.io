@@ -1,0 +1,8 @@
+# Reviewed title changes. Use lowercase DOIs, preprint first.
+# Link both entries only when the published counterpart is in Zotero.
+# Sumit et al. (N-glycosylation)
+"10.2139/ssrn.3232168": "10.1016/j.isci.2019.01.006"
+# DiAndreth et al. (PERSIST)
+"10.1101/2019.12.15.867150": "10.1038/s41467-022-30172-3"
+# Ilia et al. (OCT4 trajectories)
+"10.1101/2023.01.25.525529": "10.1126/sciadv.adg8495"

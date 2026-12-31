@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-import json, os, sys, time
+import json, os, time
+from pathlib import Path
 import requests
 
-GROUP_ID = "6271906"
+GROUP_ID = os.environ.get("ZOTERO_GROUP_ID", "6271906")
 
 SESSION = requests.Session()
 SESSION.headers.update({
@@ -52,64 +53,52 @@ def fetch(url):
         else:
             r.raise_for_status()
 
-def next_link(resp):
-    link = resp.headers.get("Link")
-    if not link:
-        return None
-    for p in [p.strip() for p in link.split(",")]:
-        if 'rel="next"' in p:
-            start = p.find("<"); end = p.find(">")
-            if start != -1 and end != -1 and end > start:
-                return p[start+1:end]
-    return None
+def fetch_library():
+    """Read one consistent Zotero snapshot, or fail before touching site data."""
+    url = BASE
+    items = []
+    ids = set()
+    expected = version = None
+    for page in range(1, MAX_PAGES + 1):
+        print(f"Fetching page {page}", flush=True)
+        response = fetch(url)
+        total = response.headers.get("Total-Results")
+        revision = response.headers.get("Last-Modified-Version")
+        if page == 1:
+            expected, version = total, revision
+        elif total != expected or revision != version:
+            raise ValueError("Zotero changed during pagination. Run sync again.")
+
+        batch = response.json()
+        if isinstance(batch, dict):
+            batch = batch.get("items")
+        if not isinstance(batch, list) or not batch:
+            raise ValueError(f"Empty or invalid Zotero page {page}")
+        for item in batch:
+            if not isinstance(item, dict) or not item.get("id") or not item.get("type"):
+                raise ValueError(f"Invalid Zotero item on page {page}")
+            if item["id"] in ids:
+                raise ValueError("Repeated Zotero ID during pagination")
+            ids.add(item["id"])
+        items.extend(batch)
+        url = response.links.get("next", {}).get("url")
+        if not url:
+            if expected is not None and len(items) != int(expected):
+                raise ValueError(f"Expected {expected} items, received {len(items)}")
+            return items
+        time.sleep(0.2)
+    raise ValueError(f"Exceeded {MAX_PAGES} pages. Discarding partial response.")
+
 
 def main():
-    url = BASE
-    all_items = []
-    pages = 0
+    items = fetch_library()
+    target = Path("data/publications.zotero.json")
+    target.parent.mkdir(exist_ok=True)
+    temp = target.with_suffix(".tmp")
+    temp.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+    temp.replace(target)
+    print(f"Saved {len(items)} items to {target}", flush=True)
 
-    while url:
-        pages += 1
-        if pages > MAX_PAGES:
-            print(f"Reached safety cap of {MAX_PAGES} pages; stopping.", flush=True)
-            break
-
-        print(f"Fetching page {pages}: {url}", flush=True)
-        resp = fetch(url)
-        batch = resp.json()
-        if isinstance(batch, dict) and "items" in batch:
-            batch = batch["items"]
-        if not isinstance(batch, list):
-            print(f"Unexpected payload type: {type(batch).__name__}; stopping.", flush=True)
-            break
-
-        print(f"  → {len(batch)} items", flush=True)
-        if not batch:
-            break
-
-        all_items.extend(batch)
-
-        b = resp.headers.get("Backoff") or resp.headers.get("Retry-After")
-        if b:
-            try:
-                delay = float(b)
-            except ValueError:
-                delay = 5.0
-            print(f"Throttled between pages; sleeping {delay:.1f}s …", flush=True)
-            time.sleep(delay)
-        else:
-            time.sleep(0.2)
-
-        url = next_link(resp)
-
-    os.makedirs("data", exist_ok=True)
-    # Write BOTH names so either key works in Hugo
-    with open("data/publications.zotero.json", "w", encoding="utf-8") as f:
-        json.dump(all_items, f, ensure_ascii=False, indent=2)
-    with open("data/publications.json", "w", encoding="utf-8") as f:
-        json.dump(all_items, f, ensure_ascii=False, indent=2)
-
-    print(f"Done. Wrote data/publications.zotero.json and data/publications.json with {len(all_items)} items.", flush=True)
 
 if __name__ == "__main__":
     main()

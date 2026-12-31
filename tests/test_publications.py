@@ -20,6 +20,7 @@ class PublicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             site = Path(folder)
             for path in ("layouts/partials/publication-items.html",
+                         "layouts/partials/publication-title.html",
                          "layouts/partials/pubs-zotero.html", "layouts/publications/list.html",
                          "content/publications/_index.md"):
                 (site / path).parent.mkdir(parents=True, exist_ok=True)
@@ -34,6 +35,19 @@ class PublicationTests(unittest.TestCase):
             subprocess.run(["hugo", "--quiet"], cwd=site, check=True)
             return [(site / name).read_text() for name in
                     ("public/index.html", "public/publications/index.html")]
+
+    def test_sentence_case_only_for_all_caps_titles(self):
+        records = [
+            item("COMPUTATIONALLY GUIDED EARLY CELL FATE SPECIFICATION FOR LIVER ORGANOID DESIGN", "10.1234/test"),
+            item("A STUDY OF GAUCHER DISEASE: <i>IN SILICO</i> ANALYSIS"),
+            item("RNA AND DNA CIRCUITS FOR ETV2 AND CRISPR-CAS9"),
+            item("From miRNA to iPSCs and DNA"),
+        ]
+        for page in self.render(records):
+            self.assertIn("Computationally guided early cell fate specification for liver organoid design", page)
+            self.assertIn("A study of Gaucher disease: in silico analysis", page)
+            self.assertIn("RNA and DNA circuits for ETV2 and CRISPR-Cas9", page)
+            self.assertIn("From miRNA to iPSCs and DNA", page)
 
     def test_eligibility_and_doi_normalization(self):
         records = [

@@ -1,0 +1,26 @@
+{{/* Only normalize titles supplied entirely in capitals. Strip Zotero's inline
+     formatting before checking case, so <i>IN SILICO</i> is recognized too. */}}
+{{- $title := . | default "" -}}
+{{- $plain := plainify $title -}}
+{{- if and (eq $plain (upper $plain)) (ne $plain (lower $plain)) -}}
+  {{- $terms := dict
+      "DNA" "DNA" "RNA" "RNA" "MRNA" "mRNA" "MIRNA" "miRNA" "MICRORNA" "microRNA"
+      "GRNA" "gRNA" "SIRNA" "siRNA" "RNAI" "RNAi" "CRISPR" "CRISPR" "CAS9" "Cas9"
+      "GFP" "GFP" "PCR" "PCR" "LNP" "LNP" "HIV" "HIV" "GAUCHER" "Gaucher" -}}
+  {{- $title = "" -}}
+  {{- $first := true -}}
+  {{- range findRE `[\p{L}\p{N}]+|[^\p{L}\p{N}]+` $plain -}}
+    {{- $word := . -}}
+    {{- if findRE `\p{L}` . -}}
+      {{- if index $terms . -}}
+        {{- $word = index $terms . -}}
+      {{- else if not (findRE `[0-9]` .) -}}
+        {{- $word = lower . -}}
+        {{- if $first }}{{ $word = strings.FirstUpper $word }}{{ end -}}
+      {{- end -}}
+      {{- $first = false -}}
+    {{- end -}}
+    {{- $title = print $title $word -}}
+  {{- end -}}
+{{- end -}}
+{{- return $title -}}

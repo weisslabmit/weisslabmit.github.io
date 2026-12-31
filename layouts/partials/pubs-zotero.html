@@ -10,10 +10,11 @@
         {{ else }}<h2 class="pubs-year">{{ $heading }}</h2>{{ end }}
         <ul class="pubs-list">
           {{ range where $rows "year" $year }}
+            {{ $title := partial "publication-title.html" .item.title }}
             <li class="pub pub-item">
               <span class="pub-title"><strong>
-                {{- if .url -}}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .item.title }}</a>
-                {{- else -}}{{ .item.title }}{{- end -}}
+                {{- if .url -}}<a href="{{ .url }}" target="_blank" rel="noopener">{{ $title }}</a>
+                {{- else -}}{{ $title }}{{- end -}}
               </strong></span>
               {{ with .item.author }}
                 {{ $names := slice }}

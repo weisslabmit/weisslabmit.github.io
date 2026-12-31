@@ -32,13 +32,19 @@
             <a href="/opportunities/" class="purple-button">See active opportunities</a>
         </div>
 
-        <div class="logos-row" aria-label="Affiliations">
+        <div class="logos-row" role="group" aria-label="MIT links">
             <a href="https://be.mit.edu/" target="_blank" rel="noopener">
-            <img src="/images/mit-be.png" alt="MIT Biological Engineering" class="logo">
+              <img src="/images/mit-be.png" alt="MIT Biological Engineering" class="logo">
             </a>
             <a href="https://www.mit.edu/" target="_blank" rel="noopener">
-            <img src="/images/mit.svg" alt="Massachusetts Institute of Technology" class="logo">
+              <img src="/images/mit.svg" alt="Massachusetts Institute of Technology" class="logo">
             </a>
+            {{ with site.GetPage "/resources/mit-captioning-accessibility" }}
+              <a class="accessibility-link" href="{{ .Params.link }}" target="_blank" rel="noopener">
+                {{ with .Params.image }}<img src="{{ . | relURL }}" alt="" class="logo">{{ end }}
+                <span>{{ .Title }}</span>
+              </a>
+            {{ end }}
         </div>
         </div>
 

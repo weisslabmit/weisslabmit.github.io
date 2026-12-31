@@ -1395,23 +1395,42 @@ section.wrapper {
   opacity: 0.9;
 }
 
-/* === Larger, centered logos === */
+/* Keep the MIT links together, scaled to the contact column. */
 .logos-row {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1.1fr;
   align-items: center;
-  gap: clamp(2.5rem, 5vw, 4rem);
-  margin-top: 3.5rem;
+  gap: 4%;
+  max-width: 40rem;
+  margin: 3.5rem auto 0;
+}
+.logos-row a {
+  min-width: 0;
+}
+.logos-row a:focus-visible {
+  outline: 3px solid #6b46c1;
+  outline-offset: 4px;
 }
 .logos-row .logo {
-  height: 120px;     /* larger size */
-  width: auto;
+  display: block;
+  width: 100%;
+  height: auto;
   opacity: 0.95;
   transition: transform .15s ease, opacity .15s ease;
 }
-.logos-row .logo:hover {
+.logos-row a:hover .logo {
   transform: translateY(-3px);
   opacity: 1;
+}
+.logos-row .accessibility-link {
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.accessibility-link .logo {
+  margin-bottom: 0.4rem;
 }
 
 /* === Map full width and taller === */
@@ -1438,13 +1457,6 @@ section.wrapper {
   }
   .contact-right {
     padding-left: 0;
-  }
-  .logos-row {
-    flex-wrap: wrap;
-    gap: 2rem;
-  }
-  .logos-row .logo {
-    height: 100px;
   }
   .contact-map iframe {
     height: 320px;
@@ -1650,17 +1662,6 @@ strong, b { font-weight: 700 !important; }
 
 /* Contact: ensure bold headings inside the left column still pop */
 .contact-left strong { font-weight: 700 !important; color: #2a2a2a; }
-
-/* Logos: keep exactly one definition; choose your final size */
-.logos-row {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(2.5rem, 5vw, 4rem);
-  margin-top: 3.5rem;
-}
-.logos-row .logo { height: 120px; width: auto; }
-
 
 /* ===== Opportunities: kill any card UI and keep only separators ===== */
 .opps-list,

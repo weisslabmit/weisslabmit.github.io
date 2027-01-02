@@ -16,11 +16,12 @@ def item(title, doi="", kind="article-journal", author="Smith", **extra):
 
 
 class PublicationTests(unittest.TestCase):
-    def render(self, records):
+    def render(self, records, selected_dois=None):
         with tempfile.TemporaryDirectory() as folder:
             site = Path(folder)
             for path in ("layouts/partials/publication-items.html",
                          "layouts/partials/publication-title.html",
+                         "layouts/partials/research-publications.html", "layouts/research/single.html",
                          "layouts/partials/pubs-zotero.html", "layouts/publications/list.html",
                          "content/publications/_index.md"):
                 (site / path).parent.mkdir(parents=True, exist_ok=True)
@@ -32,9 +33,30 @@ class PublicationTests(unittest.TestCase):
             (site / "layouts/_default").mkdir()
             (site / "layouts/_default/baseof.html").write_text('{{ block "main" . }}{{ end }}')
             (site / "layouts/index.html").write_text('{{ partial "pubs-zotero.html" . }}')
+            if selected_dois is not None:
+                topic = site / "content/research/topic.md"
+                topic.parent.mkdir()
+                topic.write_text(json.dumps({"title": "Topic", "selected_dois": selected_dois}))
             subprocess.run(["hugo", "--quiet"], cwd=site, check=True)
+            if selected_dois is not None:
+                return (site / "public/research/topic/index.html").read_text()
             return [(site / name).read_text() for name in
                     ("public/index.html", "public/publications/index.html")]
+
+    def test_research_selections_follow_the_editor_order(self):
+        records = [
+            item("Second selection", "10.1234/conf", "paper-conference"),
+            item("FIRST SELECTION", "10.1234/pre", "preprint", publisher="bioRxiv"),
+            item("Other topic", "10.1234/other"),
+        ]
+        page = self.render(records, ["https://doi.org/10.1234/PRE", "10.1234/conf",
+                                     "doi: 10.1234/pre", "10.1234/missing"])
+        self.assertLess(page.index("First selection"), page.index("Second selection"))
+        self.assertEqual(page.count('href="https://doi.org/10.1234/pre"'), 1)
+        self.assertIn("bioRxiv preprint", page)
+        self.assertIn("Conference paper", page)
+        self.assertNotIn("Other topic", page)
+        self.assertNotIn("Selected publications", self.render(records, []))
 
     def test_sentence_case_only_for_all_caps_titles(self):
         records = [

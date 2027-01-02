@@ -1,0 +1,45 @@
+{{/* Resolve the editor's ordered DOI list against the same records as Publications. */}}
+{{- $papers := slice -}}
+{{- with .Params.selected_dois -}}
+  {{- $rows := partialCached "publication-items.html" $ -}}
+  {{- $seen := newScratch -}}
+  {{- range . -}}
+    {{- $key := strings.TrimSpace . | lower | replaceRE "^(doi:\\s*|https?://(dx\\.)?doi\\.org/)" "" -}}
+    {{- if or (not $key) ($seen.Get $key) }}{{ continue }}{{ end -}}
+    {{- $seen.Set $key true -}}
+    {{- with where $rows "key" $key -}}
+      {{- $papers = $papers | append (index . 0) -}}
+    {{- else -}}
+      {{- warnf "No Zotero publication for %s on %s" $key $.RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{ with $papers }}
+  <section class="research-papers" aria-labelledby="selected-publications">
+    <div class="research-papers-heading">
+      <h2 id="selected-publications">Selected publications</h2>
+      <a href="/publications/">All publications <span aria-hidden="true">→</span></a>
+    </div>
+    <ul>
+      {{ range . }}
+        <li>
+          <a class="research-paper" href="{{ .url }}" target="_blank" rel="noopener">
+            <span class="research-year">{{ with .year }}{{ . }}{{ end }}</span>
+            <span class="research-reference">
+              <strong>{{ partial "publication-title.html" .item.title }}</strong>
+              <span class="research-citation">
+                {{- with .item.author -}}
+                  {{- $first := index . 0 -}}
+                  {{- $first.family | default $first.literal | default $first.given -}}
+                  {{- if gt (len .) 1 }} et al.{{ end }} ·
+                {{ end -}}
+                {{- if .pre }}{{ with .item.publisher }}{{ . }} {{ end }}preprint{{ else }}{{ .label }}{{ end -}}
+              </span>
+            </span>
+            <span class="research-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}

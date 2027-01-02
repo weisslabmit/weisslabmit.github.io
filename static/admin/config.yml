@@ -68,6 +68,15 @@ collections:
       - { label: "Weight (order)", name: "weight", widget: "number", default: 1, min: 1, step: 1, required: false }
       - { label: "Summary", name: "summary", widget: "text", required: false }
       - { label: "Image", name: "image", widget: "image", required: false }
+      - { label: "Image description (alt text)", name: "image_alt", widget: "string", required: false }
+      - label: "Selected publications"
+        name: "selected_dois"
+        widget: "list"
+        required: false
+        default: []
+        label_singular: "Publication"
+        hint: "Add one DOI or doi.org link per entry from the synced Zotero library. Drag to reorder."
+        field: {label: "DOI", name: "doi", widget: "string"}
       - { label: "Body", name: "body", widget: "markdown", required: false }
 
 

@@ -1,16 +1,15 @@
 {{ define "main" }}
 <main id="main" class="research-detail">
-  <a class="research-back" href="/#research-top"><span aria-hidden="true">←</span> Back to research</a>
+  <a class="back-to-home-btn" href="/#research-top">Back to Research</a>
   <header class="research-intro">
     <div>
       <h1>{{ .Title }}</h1>
       {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
     </div>
     {{ with .Params.image }}
-      <a class="research-figure" href="{{ . | relURL }}" target="_blank" rel="noopener">
+      <figure class="research-figure">
         <img src="{{ . | relURL }}" alt="{{ $.Params.image_alt | default $.Title }}">
-        <span>View full size <span class="research-arrow" aria-hidden="true">→</span></span>
-      </a>
+      </figure>
     {{ end }}
   </header>
 

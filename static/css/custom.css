@@ -2014,7 +2014,7 @@ strong, b { font-weight: 700 !important; }
 
   #research .spotlight .image.r-spotlight__media{
     flex: 0 1 var(--rs-split-img) !important;
-    height: var(--rs-desktop-h) !important;
+    height: clamp(260px, 23vw, 320px) !important;
     max-height: 70vh !important;
     margin: 0 !important;
   }
@@ -2041,7 +2041,7 @@ strong, b { font-weight: 700 !important; }
 
   #research .spotlight .image.r-spotlight__media{
     width: 100%;
-    height: var(--rs-mobile-h) !important;
+    height: clamp(220px, 65vw, 260px) !important;
     margin-bottom: 1.5rem;
   }
 }

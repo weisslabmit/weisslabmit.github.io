@@ -7,10 +7,10 @@
       Tools, protocols, and other useful links.
     </p>
 
-    {{ $items := (where site.RegularPages "Section" "resources").ByWeight.ByTitle }}
+    {{ $items := (where site.RegularPages "Section" "resources").ByTitle }}
     {{ if gt (len $items) 0 }}
       <div class="resources-grid">
-        {{ range $items }}
+        {{ range sort $items "Weight" "asc" }}
           {{ $url := .Params.link | default .RelPermalink }}
           <a class="resource-card" href="{{ $url }}" target="_blank" rel="noopener">
             <div class="rc-media">

@@ -1680,14 +1680,23 @@ body:has(.research-detail) #floating-nav { display: none; }
   box-shadow: 0 14px 30px rgba(107, 70, 193, .45);
 }
 
-/* === Footer centered layout === */
-footer {
-  display: flex;
-  justify-content: center;   /* centers horizontally */
-  align-items: center;       /* centers vertically */
+/* The homepage section ends with the footer, which owns the bottom gap. */
+section[id]:not(#banner):has(> footer) {
+  padding-bottom: 0;
+}
+
+footer.wrapper.style1 {
   text-align: center;
-  min-height: 80px;          /* adjust based on your design */
-  padding: 1.5rem 1rem;
+  padding: 1.5rem 1rem 0.75rem;
+}
+
+footer.wrapper.style1 > .inner {
+  padding: 0;
+}
+
+footer.wrapper.style1 > .inner > p {
+  margin: 0;
+  text-wrap: balance;
 }
 
 
